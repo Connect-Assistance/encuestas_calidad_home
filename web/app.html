@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuestas de Calidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0C1A3C;--orange:#F37422;--orange2:#F58220}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;color:#1f2430;background:#f8f9fb}
+  header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--navy);color:#fff}
+  .logo{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--orange2),var(--orange));display:flex;align-items:center;justify-content:center;font-weight:800}
+  header h1{margin:0;font-size:15px;font-weight:600;flex:1}
+  #usuario{font-size:13px;opacity:.85}
+  button{font:500 13px 'Plus Jakarta Sans',system-ui,sans-serif;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:6px 14px;cursor:pointer}
+  button:hover{border-color:var(--orange)}button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  main{max-width:720px;margin:48px auto;padding:0 20px}
+  .card{background:#fff;border:1px solid #eceef2;border-radius:20px;padding:28px;box-shadow:0 2px 12px rgba(16,24,40,.06)}
+  .card h2{margin:0 0 8px;font-size:18px}.card p{margin:0;color:#6b7280;font-size:14px;line-height:1.6}
+  .ver{margin-top:16px;font-size:11.5px;color:#9ca3af}
+</style>
+</head>
+<body hidden>
+<header>
+  <div class="logo" aria-hidden="true">C</div>
+  <h1>Encuestas de Calidad · Hogar Puerto Rico y Colombia</h1>
+  <span id="usuario"></span>
+  <button id="salir" type="button">Salir</button>
+</header>
+<main>
+  <section class="card">
+    <h2>Sesión iniciada</h2>
+    <p>Tu acceso con Google está verificado. Las pantallas de Gestión de Encuestas y Dashboard se están construyendo y aparecerán aquí.</p>
+    <div class="ver" id="version"></div>
+  </section>
+</main>
+
+<script type="module">
+import { firebaseConfig, ALLOWED_DOMAIN, LOGIN_URL, VERSION } from './firebase-config.js';
+import { motivoRechazo } from './acceso.js';
+
+const V = '10.14.1';
+const [{ initializeApp }, A] = await Promise.all([
+  import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+  import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
+]);
+const auth = A.getAuth(initializeApp(firebaseConfig));
+document.getElementById('version').textContent = VERSION;
+
+// La página no se muestra hasta confirmar la sesión; sin sesión válida vuelve al inicio de sesión.
+A.onAuthStateChanged(auth, async (u) => {
+  if (!u || motivoRechazo(u, ALLOWED_DOMAIN)) { if (u) await A.signOut(auth); location.replace(LOGIN_URL); return; }
+  document.getElementById('usuario').textContent = u.email;
+  document.body.hidden = false;
+});
+document.getElementById('salir').addEventListener('click', async () => { await A.signOut(auth); location.replace(LOGIN_URL); });
+</script>
+</body>
+</html>

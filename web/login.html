@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · Encuestas de Calidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0C1A3C;--orange:#F37422;--orange2:#F58220}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;color:#1f2430;background:#f8f9fb;display:flex}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:360px;background:#fff;border:1px solid #eceef2;border-radius:20px;padding:34px 28px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;
+    box-shadow:0 2px 12px rgba(16,24,40,.06),0 12px 32px rgba(16,24,40,.05);animation:entra .6s cubic-bezier(.2,.8,.2,1) both}
+  .logo{position:relative;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;
+    box-shadow:0 6px 16px rgba(243,116,34,.35);animation:entra .6s .1s cubic-bezier(.2,.8,.2,1) both,flota-suave 4s 1s ease-in-out infinite}
+  .logo::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--orange);opacity:0;animation:pulso 2.8s 1s ease-out infinite}
+  h1{margin:6px 0 0;font-size:19px;line-height:1.25;font-weight:600;color:#1f2430;animation:entra .6s .2s both}
+  .sub{margin:-6px 0 6px;color:#6b7280;font-size:13px;line-height:1.5;animation:entra .6s .25s both}
+  .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;width:100%;margin-top:4px;padding:10px 18px;border-radius:999px;border:1.5px solid #e1e4ea;background:#fff;color:#1f2430;font:500 14px 'Plus Jakarta Sans',Inter,system-ui,sans-serif;cursor:pointer;
+    transition:transform .15s,box-shadow .15s,border-color .15s;animation:entra .6s .3s both}
+  .btn:hover{border-color:var(--orange);box-shadow:0 6px 16px rgba(16,24,40,.1);transform:translateY(-2px)}
+  .btn:active{transform:none}
+  .btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .btn[disabled]{opacity:.65;cursor:progress;transform:none}
+  .btn.primary{background:linear-gradient(135deg,var(--orange2),var(--orange));border-color:transparent;color:#fff}
+  .btn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(243,116,34,.13),transparent);transform:skewX(-18deg);animation:brillo 5s 1.5s ease-in-out infinite}
+  .btn[disabled]::before{display:none}
+  .btn[disabled] #entrar-texto::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;border:2px solid #F37422;border-right-color:transparent;border-radius:50%;animation:gira .7s linear infinite}
+  .note{margin:4px 0 0;font-size:12px;color:#9ca3af}.note b{color:#6b7280}
+  .ver{font-size:11.5px;color:#9ca3af;margin-top:2px}
+  .err{background:#FEE4E2;color:#912018;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.45;text-align:left;width:100%;animation:sacude .4s}
+  .err[hidden]{display:none}
+  .marca{display:flex;align-items:center;justify-content:center;gap:14px}
+  .onda{display:flex;align-items:center;gap:3px;height:34px;opacity:.9;animation:entra .6s .35s both}
+  .onda i{display:block;width:3px;height:6px;border-radius:3px;background:linear-gradient(180deg,var(--orange2),var(--orange));opacity:.75;animation:onda 1.6s ease-in-out infinite}
+  .onda i:nth-child(1),.onda i:nth-child(5){max-height:14px}.onda i:nth-child(3){max-height:30px}
+  @keyframes onda{0%,100%{height:5px}50%{height:28px}}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes flota-suave{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes pulso{0%{opacity:.55;transform:scale(.95)}100%{opacity:0;transform:scale(1.3)}}
+  @keyframes brillo{0%,55%{left:-60%}100%{left:140%}}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes sacude{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="card" aria-labelledby="titulo">
+    <div class="marca" aria-hidden="true">
+      <div class="onda izq"><i style="animation-delay:0s"></i><i style="animation-delay:0.25s"></i><i style="animation-delay:0.5s"></i><i style="animation-delay:0.15s"></i><i style="animation-delay:0.4s"></i></div>
+      <div class="logo">C</div>
+      <div class="onda der"><i style="animation-delay:0.4s"></i><i style="animation-delay:0.15s"></i><i style="animation-delay:0.5s"></i><i style="animation-delay:0.25s"></i><i style="animation-delay:0s"></i></div>
+    </div>
+    <h1 id="titulo">Encuestas de Calidad</h1>
+    <p class="sub">Hogar Puerto Rico y Colombia</p>
+
+    <div id="error" class="err" role="alert" aria-live="assertive" hidden></div>
+
+    <button id="entrar" class="btn" type="button">
+      <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      <span id="entrar-texto">Continuar con Google</span>
+    </button>
+
+    <p class="note">Solo cuentas <b>@connect.inc</b></p>
+    <div class="ver" id="version"></div>
+  </section>
+</main>
+
+<script type="module">
+import { firebaseConfig, ALLOWED_DOMAIN, APP_URL, VERSION } from './firebase-config.js';
+import { motivoRechazo, claveDeError, textoMensaje } from './acceso.js';
+
+const $ = (id) => document.getElementById(id);
+const btn = $('entrar'), errBox = $('error');
+$('version').textContent = VERSION;
+
+const mostrarError = (clave) => { errBox.textContent = textoMensaje(clave, ALLOWED_DOMAIN); errBox.hidden = false; btn.disabled = false; $('entrar-texto').textContent = 'Continuar con Google'; };
+const ocupado = () => { errBox.hidden = true; btn.disabled = true; $('entrar-texto').textContent = 'Verificando…'; };
+
+const V = '10.14.1';
+const [{ initializeApp }, A] = await Promise.all([
+  import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+  import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
+]);
+const auth = A.getAuth(initializeApp(firebaseConfig));
+
+// Cualquier empleado @connect.inc puede entrar (el rol -empleado o Supervisión- lo resuelve el servidor).
+// Aquí solo se valida dominio y correo verificado para no mostrar pantallas de más; el servidor valida el token.
+async function entrar(user) {
+  const motivo = motivoRechazo(user, ALLOWED_DOMAIN);
+  if (motivo) { await A.signOut(auth); return mostrarError(motivo); }
+  location.href = APP_URL;
+}
+
+btn.addEventListener('click', async () => {
+  ocupado();
+  const provider = new A.GoogleAuthProvider();
+  provider.setCustomParameters({ hd: ALLOWED_DOMAIN, prompt: 'select_account' });
+  try {
+    const { user } = await A.signInWithPopup(auth, provider);
+    await entrar(user);
+  } catch (e) {
+    mostrarError(claveDeError(e));
+  }
+});
+
+// Si ya hay sesión abierta, entra directo.
+A.onAuthStateChanged(auth, (u) => { if (u && !btn.disabled) { ocupado(); entrar(u); } });
+</script>
+</body>
+</html>
