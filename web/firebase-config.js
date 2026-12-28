@@ -11,4 +11,4 @@ export const firebaseConfig = {
 export const ALLOWED_DOMAIN = 'connect.inc'; // solo cuentas de este dominio
 export const APP_URL = './app.html';         // pantalla a la que se entra tras iniciar sesión
 export const LOGIN_URL = './login.html';
-export const VERSION = 'v0.1.0';
+export const VERSION = 'v0.2.0';

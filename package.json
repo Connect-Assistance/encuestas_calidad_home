@@ -1,8 +1,14 @@
 {
   "name": "encuestas-calidad-home",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Encuestas de Calidad Hogar PR y Colombia (Connect). Reemplazo seguro del Apps Script original.",
-  "scripts": { "test": "node --test test/*.test.js" }
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "jose": "^5.10.0",
+    "zod": "^4.6.7"
+  }
 }

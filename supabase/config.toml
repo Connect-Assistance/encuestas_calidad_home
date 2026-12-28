@@ -1,0 +1,7 @@
+# Configuración de funciones Edge de Encuestas de Calidad.
+# verify_jwt=false: el JWT que llega es de Firebase (no de Supabase); la función lo verifica por su cuenta (auth.js).
+[functions.encuestas-api]
+enabled = true
+verify_jwt = false
+import_map = "./functions/encuestas-api/deno.json"
+entrypoint = "./functions/encuestas-api/index.js"
