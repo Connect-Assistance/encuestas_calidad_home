@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.2.0 — 2026-12-28
+
+API del servidor (función Edge `encuestas-api`, independiente de la `api` del panel de auditoría).
+
+- Verificación real del token de Firebase en el servidor: firma, emisor, audiencia, vencimiento, correo verificado, dominio `@connect.inc` y proveedor google.com.
+- Roles desde el RBAC compartido (app `encuestas-calidad`). Quien no tiene fila de rol entra como `empleado`; un rol desconocido se rechaza (fail-closed).
+- Bitácora de sesiones (requisito B): `/session/login`, `/session/logout`, `/session/expired`, `/session/rejected`, con hora del servidor y solo adición. `/audit-log` (solo Supervisión) con filtros y duración de sesión; zona horaria America/Puerto_Rico.
+- Catálogos `/catalog/motivos` y `/catalog/analistas`.
+- `POST /investigaciones`: guarda la investigación de QA con las validaciones del expediente (analista autorizado, motivo en catálogo, comentario de 10 o más caracteres, estrellas enteras entre 1 y la escala). El correo del analista sale del token, no del cuerpo.
+- Pendiente (necesita BigQuery y `Código.gs`): comprobar que el PO existe en la vista del país, lista de trabajo, dashboard y los 18 motivos iniciales.
+- Flujo de despliegue `deploy-api.yml` (requiere el secreto `SUPABASE_ACCESS_TOKEN` en el repo).
+- 18 pruebas automáticas.
+
 ## v0.1.0 — 2026-12-28
 
 Pantalla de inicio de sesión de Encuestas de Calidad.
