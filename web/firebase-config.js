@@ -11,4 +11,6 @@ export const firebaseConfig = {
 export const ALLOWED_DOMAIN = 'connect.inc'; // solo cuentas de este dominio
 export const APP_URL = './app.html';         // pantalla a la que se entra tras iniciar sesión
 export const LOGIN_URL = './login.html';
-export const VERSION = 'v0.2.1';
+export const API_URL = 'https://odgghzesdnezjjdjogjo.supabase.co/functions/v1/encuestas-api';
+export const SESION_MAX_HORAS = 12; // al superarlo se pide volver a entrar y se registra el vencimiento
+export const VERSION = 'v0.3.0';

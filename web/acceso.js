@@ -6,6 +6,7 @@ export const MENSAJES = {
   CORREO: 'Tu correo no está verificado en Google. Verifícalo e inténtalo de nuevo.',
   CANCELADO: 'Se cerró la ventana de Google antes de terminar. Inténtalo de nuevo.',
   DOMINIO_NO_AUTORIZADO: 'Este sitio todavía no está autorizado para iniciar sesión. Avisa a TI.',
+  SERVIDOR: 'No se pudo confirmar tu ingreso con el servidor. Inténtalo de nuevo; si sigue, avisa a TI.',
   OTRO: 'No se pudo iniciar sesión. Inténtalo de nuevo.',
 };
 

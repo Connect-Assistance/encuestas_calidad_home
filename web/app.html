@@ -38,7 +38,8 @@
 </main>
 
 <script type="module">
-import { firebaseConfig, ALLOWED_DOMAIN, LOGIN_URL, VERSION } from './firebase-config.js';
+import { firebaseConfig, ALLOWED_DOMAIN, LOGIN_URL, API_URL, SESION_MAX_HORAS, VERSION } from './firebase-config.js';
+import { llamar, leerSesion, borrarSesion, sesionVencida } from './api.js';
 import { motivoRechazo } from './acceso.js';
 
 const V = '10.14.1';
@@ -49,13 +50,26 @@ const [{ initializeApp }, A] = await Promise.all([
 const auth = A.getAuth(initializeApp(firebaseConfig));
 document.getElementById('version').textContent = VERSION;
 
+const volver = () => location.replace(LOGIN_URL);
+async function cerrar(evento) {
+  const ses = leerSesion(sessionStorage);
+  try { if (ses && auth.currentUser) await llamar(API_URL, await auth.currentUser.getIdToken(), 'POST', evento, { sesion_id: ses.id }); } catch { /* cerrar siempre */ }
+  borrarSesion(sessionStorage);
+  await A.signOut(auth);
+}
+
 // La página no se muestra hasta confirmar la sesión; sin sesión válida vuelve al inicio de sesión.
 A.onAuthStateChanged(auth, async (u) => {
-  if (!u || motivoRechazo(u, ALLOWED_DOMAIN)) { if (u) await A.signOut(auth); location.replace(LOGIN_URL); return; }
-  document.getElementById('usuario').textContent = u.email;
+  const ses = leerSesion(sessionStorage);
+  if (!u || !ses || motivoRechazo(u, ALLOWED_DOMAIN)) { if (u) { borrarSesion(sessionStorage); await A.signOut(auth); } return volver(); }
+  if (sesionVencida(ses.inicio, Date.now(), SESION_MAX_HORAS)) { await cerrar('/session/expired'); return volver(); }
+  try {
+    const { user } = await llamar(API_URL, await u.getIdToken(), 'GET', '/me');
+    document.getElementById('usuario').textContent = `${user.email} · ${user.role}`;
+  } catch { await cerrar('/session/logout'); return volver(); } // el servidor no reconoce la sesión
   document.body.hidden = false;
 });
-document.getElementById('salir').addEventListener('click', async () => { await A.signOut(auth); location.replace(LOGIN_URL); });
+document.getElementById('salir').addEventListener('click', async () => { await cerrar('/session/logout'); volver(); });
 </script>
 </body>
 </html>
