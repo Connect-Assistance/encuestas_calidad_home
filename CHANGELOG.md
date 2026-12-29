@@ -4,6 +4,8 @@
 
 Corrección de CI: el workflow `CI` ahora ejecuta `npm ci` antes de `npm test` (la API usa `zod` y `jose`). Sin cambios funcionales.
 
+Despliegue: la versión del CLI de Supabase queda fijada en 3.8.0. Con `latest`, el paso de instalación falló por límite de uso de la API de GitHub.
+
 ## v0.2.0 — 2026-12-28
 
 API del servidor (función Edge `encuestas-api`, independiente de la `api` del panel de auditoría).

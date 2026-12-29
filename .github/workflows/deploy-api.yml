@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0 # fijada: "latest" consulta la API de GitHub y falla por límite de uso
       - name: Desplegar función encuestas-api
         run: supabase functions deploy encuestas-api --project-ref "$PROJECT_REF" --no-verify-jwt --yes
       - name: Verificar /health
