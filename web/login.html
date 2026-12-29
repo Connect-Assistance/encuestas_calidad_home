@@ -70,7 +70,8 @@
 </main>
 
 <script type="module">
-import { firebaseConfig, ALLOWED_DOMAIN, APP_URL, VERSION } from './firebase-config.js';
+import { firebaseConfig, ALLOWED_DOMAIN, APP_URL, API_URL, VERSION } from './firebase-config.js';
+import { llamar, nuevaSesionId, guardarSesion } from './api.js';
 import { motivoRechazo, claveDeError, textoMensaje } from './acceso.js';
 
 const $ = (id) => document.getElementById(id);
@@ -91,7 +92,20 @@ const auth = A.getAuth(initializeApp(firebaseConfig));
 // Aquí solo se valida dominio y correo verificado para no mostrar pantallas de más; el servidor valida el token.
 async function entrar(user) {
   const motivo = motivoRechazo(user, ALLOWED_DOMAIN);
-  if (motivo) { await A.signOut(auth); return mostrarError(motivo); }
+  if (motivo) {
+    // Deja constancia en la bitácora (si falla, igual se rechaza) y cierra la sesión.
+    try { await llamar(API_URL, await user.getIdToken(), 'POST', '/session/rejected', { motivo }); } catch { /* el rechazo no depende de la bitácora */ }
+    await A.signOut(auth); return mostrarError(motivo);
+  }
+  // El servidor valida el token y registra el ingreso. Si no lo confirma, no se entra (fail-closed).
+  const id = nuevaSesionId();
+  try {
+    await llamar(API_URL, await user.getIdToken(), 'POST', '/session/login', { sesion_id: id });
+  } catch (e) {
+    await A.signOut(auth);
+    return mostrarError(e.status === 403 ? 'DOMINIO' : 'SERVIDOR');
+  }
+  guardarSesion(sessionStorage, id, Date.now());
   location.href = APP_URL;
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "encuestas-calidad-home",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Encuestas de Calidad Hogar PR y Colombia (Connect). Reemplazo seguro del Apps Script original.",
